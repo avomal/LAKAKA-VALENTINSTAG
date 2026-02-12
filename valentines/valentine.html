@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Be My Valentine?</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background-color: pink;
+            margin: 50px;
+            overflow: hidden;
+        }
+        h1 {
+            font-size: 40px;
+        }
+        button {
+            font-size: 20px;
+            padding: 10px 20px;
+            margin: 20px;
+            cursor: pointer;
+            border-radius: 10px;
+            border: none;
+        }
+        #yesBtn {
+            background-color: red;
+            color: white;
+        }
+        #noBtn {
+            background-color: gray;
+            color: white;
+            position: absolute;
+        }
+        img {
+            display: block;
+            margin: 20px auto;
+            border-radius: 15px;
+            max-width: 80%;
+            height: auto;
+            transition: opacity 1s;
+        }
+        /* Hearts animation */
+        .heart {
+            position: absolute;
+            color: red;
+            font-size: 24px;
+            animation: float 2s linear forwards;
+        }
+        @keyframes float {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-200px); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<h1>Wirst du meine Valentine sein? ❤️</h1>
+
+<!-- Start photo -->
+<img id="startPhoto" src="start.jpg" alt="Wir zusammen">
+
+<button id="yesBtn" onclick="sayYes()">Ja 💖</button>
+<button id="noBtn" onmouseover="moveButton()">Nein 😢</button>
+
+<script>
+// No button moves when hovered
+function moveButton() {
+    const button = document.getElementById("noBtn");
+    const x = Math.random() * (window.innerWidth - button.offsetWidth);
+    const y = Math.random() * (window.innerHeight - button.offsetHeight);
+    button.style.left = x + "px";
+    button.style.top = y + "px";
+}
+
+// When she clicks Yes
+function sayYes() {
+    // Clear existing content
+    document.body.innerHTML = `
+        <h1>HEHEHEHHE, Ich liebe dich Bebachaa ❤️🌹</h1>
+        <img id="yayPhoto" src="yay.jpg" alt="Wir Glücklich" style="opacity:0;">
+    `;
+    
+    // Fade in the second photo
+    const yayPhoto = document.getElementById("yayPhoto");
+    setTimeout(() => { yayPhoto.style.opacity = 1; }, 100);
+    
+    // Start hearts animation
+    setInterval(() => {
+        createHeart();
+    }, 300);
+}
+
+// Function to create hearts
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerText = '❤️';
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.fontSize = (20 + Math.random() * 20) + 'px';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 2000);
+}
+</script>
+
+</body>
+</html>
